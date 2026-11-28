@@ -153,13 +153,13 @@ function store(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var S = {lang: store("lang")||"en", units: store("units")||"us"};
 var UI = {
- en:{introLbl:"A word from the kitchen",quote:"When I cook, the recipe is the easy part. The hard part is a table with my family, who have opinions about everything and have rarely offered to wash a pan. A plate that comes back empty is the only review that counts, and the best ones come with a request for seconds.",title:"The Papasuchos Cookbook",recipes:"recipes",recipe:"recipe",us:"Fahrenheit, cups, tablespoons and teaspoons",metric:"Celsius and grams, with cups and spoons",sortBy:"Sort by",total:"Total time (shortest)",prep:"Prep time (shortest)",cx:"Complexity (easiest)",name:"Name (A-Z)",all:"← All recipes",watch:"▶ Watch the video",shopping:"Shopping list",shopShort:"Shopping",clear:"Clear checks",notes:"Chef's notes",chef:"Chef: ",prepT:"Prep",cookT:"Cook",restT:"Rest",totalT:"Total",serves:"Serves",people:"people",person:"person",min:"min",from:"Recipe from",cxl:["","Easy","Simple","Intermediate","Advanced","Expert"],
+ en:{introLbl:"A word from the kitchen",quote:"When I cook, the recipe is the easy part. The hard part is a table with my family, who have opinions about everything and have rarely offered to wash a pan. A plate that comes back empty is the only review that counts, and the best ones come with a request for seconds.",title:"The Papasuchos Cookbook",recipes:"recipes",recipe:"recipe",us:"°F and °C, pounds, cups and spoons",metric:"°F and °C, grams, cups and spoons",sortBy:"Sort by",total:"Total time (shortest)",prep:"Prep time (shortest)",cx:"Complexity (easiest)",name:"Name (A-Z)",all:"← All recipes",watch:"▶ Watch the video",shopping:"Shopping list",shopShort:"Shopping",clear:"Clear checks",notes:"Chef's notes",chef:"Chef: ",prepT:"Prep",cookT:"Cook",restT:"Rest",totalT:"Total",serves:"Serves",people:"people",person:"person",min:"min",from:"Recipe from",cxl:["","Easy","Simple","Intermediate","Advanced","Expert"],
   main:"Main course",side:"Side dish",mainShort:"Main",sideShort:"Side",
   bMain:"<b>Main course for {n}.</b> Serving it as a side? Switch to Side dish for {m}.",
   bSide:"<b>Side dish for {n}.</b> Serving it as the main course? Switch to Main course for {m}.",
   adj:"Amounts adjusted from {n}. Times stay about the same, so check temperature and texture.",reset:"Reset",more:"More servings",less:"Fewer servings",
   need:"You need",mark:"Mark done",marked:"✓ Done (undo)",of:"{a} of {b} done",start:"Start",stopQ:"Tap again to stop",stop:"Stop",stopShort:"Stop?",up:"Time's up!",add:"+1 min",over:"Start over (clear all checks)",overQ:"Tap again to clear",keep:"Keep this page open and your screen on so you hear the alarm."},
- es:{introLbl:"Unas palabras desde la cocina",quote:"Cuando cocino, la receta es la parte fácil. Lo difícil es una mesa con mi familia que opinan de todo y que rara vez se han ofrecido a lavar un sartén. El plato que vuelve vacío es la única reseña que cuenta, y las mejores llegan con un pedido de repetir.",title:"El Recetario Papasuchos",recipes:"recetas",recipe:"receta",us:"Fahrenheit, tazas y cucharadas",metric:"Celsius y gramos, con tazas y cucharadas",sortBy:"Ordenar por",total:"Tiempo total (menor)",prep:"Tiempo de preparación (menor)",cx:"Complejidad (más fácil)",name:"Nombre (A-Z)",all:"← Todas las recetas",watch:"▶ Ver el video",shopping:"Lista de compras",shopShort:"Compras",clear:"Borrar marcas",notes:"Notas del chef",chef:"Chef: ",prepT:"Prep.",cookT:"Cocción",restT:"Reposo",totalT:"Total",serves:"Sirve a",people:"personas",person:"persona",min:"min",from:"Receta de",cxl:["","Fácil","Sencilla","Intermedia","Avanzada","Experta"],
+ es:{introLbl:"Unas palabras desde la cocina",quote:"Cuando cocino, la receta es la parte fácil. Lo difícil es una mesa con mi familia que opinan de todo y que rara vez se han ofrecido a lavar un sartén. El plato que vuelve vacío es la única reseña que cuenta, y las mejores llegan con un pedido de repetir.",title:"El Recetario Papasuchos",recipes:"recetas",recipe:"receta",us:"°F y °C, libras, tazas y cucharadas",metric:"°F y °C, gramos, tazas y cucharadas",sortBy:"Ordenar por",total:"Tiempo total (menor)",prep:"Tiempo de preparación (menor)",cx:"Complejidad (más fácil)",name:"Nombre (A-Z)",all:"← Todas las recetas",watch:"▶ Ver el video",shopping:"Lista de compras",shopShort:"Compras",clear:"Borrar marcas",notes:"Notas del chef",chef:"Chef: ",prepT:"Prep.",cookT:"Cocción",restT:"Reposo",totalT:"Total",serves:"Sirve a",people:"personas",person:"persona",min:"min",from:"Receta de",cxl:["","Fácil","Sencilla","Intermedia","Avanzada","Experta"],
   main:"Plato fuerte",side:"Guarnición",mainShort:"Plato fuerte",sideShort:"Guarnición",
   bMain:"<b>Plato fuerte para {n}.</b> ¿Como guarnición? Cambia a Guarnición y rinde {m} porciones.",
   bSide:"<b>Guarnición para {n}.</b> ¿Como plato fuerte? Cambia a Plato fuerte y rinde {m} porciones.",
@@ -201,9 +201,15 @@ function pounds(v){
   if(o%4===0)return frac(o/16)+"\u00a0lb";
   return (o>=16?Math.floor(o/16)+"\u00a0lb ":"")+(o%16)+"\u00a0oz";
 }
+// Temperatures always show both scales, whichever unit button is on. temp(200,205) writes a range.
+function temp(a,b){
+  var to=S.lang==="es"?" a ":" to ", n="\u00a0";
+  function c(f){var x=(f-32)*5/9;return f>=250?rnd(x,5):Math.round(x)}
+  return (b?a+to+b:a)+"°F"+n+"/"+n+(b?c(a)+to+c(b):c(a))+"°C";
+}
 function fmtU(kind,v){
   var es=S.lang==="es", m=S.units==="metric";
-  if(kind==="F"){if(!m)return v+"°F";var c=(v-32)*5/9;return (v>=250?rnd(c,5):Math.round(c))+"°C"}
+  if(kind==="F")return temp(v);
   if(kind==="in")return m?(Math.round(v*2.54*2)/2)+" cm":frac(v)+"\u00a0"+(es?"pulg":"in");
   if(kind==="cup")return cups(v);
   if(kind==="tbsp")return tbsps(v);
@@ -214,7 +220,8 @@ function fmtU(kind,v){
 }
 // Replaces {F:375} {cup:0.5} {tbsp:2} etc. Quantities scale with servings. Temperatures, lengths and {oz!:5} style fixed amounts do not.
 function tx(s,scale){
-  return esc(L(s)).replace(/\{(F|in|cup|tbsp|tsp|oz|lb)(!?):([\d.]+)\}/g,function(_,k,fixed,v){
+  return esc(L(s)).replace(/\{(F|in|cup|tbsp|tsp|oz|lb)(!?):([\d.]+)(?:-([\d.]+))?\}/g,function(_,k,fixed,v,v2){
+    if(k==="F"&&v2)return temp(+v,+v2);
     v=parseFloat(v); if(!fixed&&k!=="F"&&k!=="in")v*=(scale||1); return fmtU(k,v);
   });
 }
