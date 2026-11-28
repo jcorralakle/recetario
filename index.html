@@ -153,13 +153,13 @@ function store(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var S = {lang: store("lang")||"en", units: store("units")||"us"};
 var UI = {
- en:{introLbl:"A word from the kitchen",quote:"When I cook, the recipe is the easy part. The hard part is a table with my family, who have opinions about everything and have rarely offered to wash a pan. A plate that comes back empty is the only review that counts, and the best ones come with a request for seconds.",title:"The Papasuchos Cookbook",recipes:"recipes",recipe:"recipe",us:"Fahrenheit, cups, tablespoons and teaspoons",metric:"Celsius, grams and milliliters",sortBy:"Sort by",total:"Total time (shortest)",prep:"Prep time (shortest)",cx:"Complexity (easiest)",name:"Name (A-Z)",all:"← All recipes",watch:"▶ Watch the video",shopping:"Shopping list",shopShort:"Shopping",clear:"Clear checks",notes:"Chef's notes",chef:"Chef: ",prepT:"Prep",cookT:"Cook",restT:"Rest",totalT:"Total",serves:"Serves",people:"people",person:"person",min:"min",from:"Recipe from",cxl:["","Easy","Simple","Intermediate","Advanced","Expert"],
+ en:{introLbl:"A word from the kitchen",quote:"When I cook, the recipe is the easy part. The hard part is a table with my family, who have opinions about everything and have rarely offered to wash a pan. A plate that comes back empty is the only review that counts, and the best ones come with a request for seconds.",title:"The Papasuchos Cookbook",recipes:"recipes",recipe:"recipe",us:"Fahrenheit, cups, tablespoons and teaspoons",metric:"Celsius and grams, with cups and spoons",sortBy:"Sort by",total:"Total time (shortest)",prep:"Prep time (shortest)",cx:"Complexity (easiest)",name:"Name (A-Z)",all:"← All recipes",watch:"▶ Watch the video",shopping:"Shopping list",shopShort:"Shopping",clear:"Clear checks",notes:"Chef's notes",chef:"Chef: ",prepT:"Prep",cookT:"Cook",restT:"Rest",totalT:"Total",serves:"Serves",people:"people",person:"person",min:"min",from:"Recipe from",cxl:["","Easy","Simple","Intermediate","Advanced","Expert"],
   main:"Main course",side:"Side dish",mainShort:"Main",sideShort:"Side",
   bMain:"<b>Main course for {n}.</b> Serving it as a side? Switch to Side dish for {m}.",
   bSide:"<b>Side dish for {n}.</b> Serving it as the main course? Switch to Main course for {m}.",
   adj:"Amounts adjusted from {n}. Times stay about the same, so check temperature and texture.",reset:"Reset",more:"More servings",less:"Fewer servings",
   need:"You need",mark:"Mark done",marked:"✓ Done (undo)",of:"{a} of {b} done",start:"Start",stopQ:"Tap again to stop",stop:"Stop",stopShort:"Stop?",up:"Time's up!",add:"+1 min",over:"Start over (clear all checks)",overQ:"Tap again to clear",keep:"Keep this page open and your screen on so you hear the alarm."},
- es:{introLbl:"Unas palabras desde la cocina",quote:"Cuando cocino, la receta es la parte fácil. Lo difícil es una mesa con mi familia que opinan de todo y que rara vez se han ofrecido a lavar un sartén. El plato que vuelve vacío es la única reseña que cuenta, y las mejores llegan con un pedido de repetir.",title:"El Recetario Papasuchos",recipes:"recetas",recipe:"receta",us:"Fahrenheit, tazas y cucharadas",metric:"Celsius, gramos y mililitros",sortBy:"Ordenar por",total:"Tiempo total (menor)",prep:"Tiempo de preparación (menor)",cx:"Complejidad (más fácil)",name:"Nombre (A-Z)",all:"← Todas las recetas",watch:"▶ Ver el video",shopping:"Lista de compras",shopShort:"Compras",clear:"Borrar marcas",notes:"Notas del chef",chef:"Chef: ",prepT:"Prep.",cookT:"Cocción",restT:"Reposo",totalT:"Total",serves:"Sirve a",people:"personas",person:"persona",min:"min",from:"Receta de",cxl:["","Fácil","Sencilla","Intermedia","Avanzada","Experta"],
+ es:{introLbl:"Unas palabras desde la cocina",quote:"Cuando cocino, la receta es la parte fácil. Lo difícil es una mesa con mi familia que opinan de todo y que rara vez se han ofrecido a lavar un sartén. El plato que vuelve vacío es la única reseña que cuenta, y las mejores llegan con un pedido de repetir.",title:"El Recetario Papasuchos",recipes:"recetas",recipe:"receta",us:"Fahrenheit, tazas y cucharadas",metric:"Celsius y gramos, con tazas y cucharadas",sortBy:"Ordenar por",total:"Tiempo total (menor)",prep:"Tiempo de preparación (menor)",cx:"Complejidad (más fácil)",name:"Nombre (A-Z)",all:"← Todas las recetas",watch:"▶ Ver el video",shopping:"Lista de compras",shopShort:"Compras",clear:"Borrar marcas",notes:"Notas del chef",chef:"Chef: ",prepT:"Prep.",cookT:"Cocción",restT:"Reposo",totalT:"Total",serves:"Sirve a",people:"personas",person:"persona",min:"min",from:"Receta de",cxl:["","Fácil","Sencilla","Intermedia","Avanzada","Experta"],
   main:"Plato fuerte",side:"Guarnición",mainShort:"Plato fuerte",sideShort:"Guarnición",
   bMain:"<b>Plato fuerte para {n}.</b> ¿Como guarnición? Cambia a Guarnición y rinde {m} porciones.",
   bSide:"<b>Guarnición para {n}.</b> ¿Como plato fuerte? Cambia a Plato fuerte y rinde {m} porciones.",
@@ -176,18 +176,18 @@ function frac(v){
   if(best[1]==="1"){whole+=1;best=[0,""]}
   return ((whole?whole:"")+(whole&&best[1]?"\u00a0":"")+best[1])||"1/8";
 }
-function ml(v){if(v>=1000)return (Math.round(v/100)/10)+" L";v=v<30?Math.round(v*2)/2:rnd(v,5);return v+" ml"}
 function gr(v){v=v>=400?rnd(v,25):rnd(v,5);return v>=1000?(Math.round(v/100)/10)+" kg":v+" g"}
 // US amounts are written with spoons and cups that exist in a kitchen drawer.
 function cupWord(v){return "\u00a0"+(S.lang==="es"?(v>1.01?"tazas":"taza"):(v>1.01?"cups":"cup"))}
+function word(v,en,es){var w=S.lang==="es"?es:en;return "\u00a0"+w+(v>1.01?"s":"")}
 function tsps(v){
   var e=v>=1?Math.round(v*4)*2:Math.max(1,Math.round(v*8)), w=Math.floor(e/8), r=["","1/8","1/4","1/4 + 1/8","1/2","1/2 + 1/8","3/4","3/4 + 1/8"][e%8];
-  return (w?w:"")+(w&&r?"\u00a0":"")+r+"\u00a0"+(S.lang==="es"?"cdta.":"tsp");
+  return (w?w:"")+(w&&r?"\u00a0":"")+r+word(e/8,"teaspoon","cucharadita");
 }
 function tbsps(v){
   if(v<0.98)return tsps(v*3);
   var w=Math.floor(v+0.02), r=v-w;
-  return w+"\u00a0"+(S.lang==="es"?"cda.":"tbsp")+(r>0.04?" + "+tsps(r*3):"");
+  return w+word(w,"tablespoon","cucharada")+(r>0.04?" + "+tsps(r*3):"");
 }
 function cups(v){
   if(v<0.24)return tbsps(v*16);
@@ -196,15 +196,20 @@ function cups(v){
   var head=(w?w:"")+(w&&label?"\u00a0":"")+label, rest=r-base;
   return head+cupWord(w+base)+(rest>0.012?" + "+tbsps(rest*16):"");
 }
+function pounds(v){
+  var o=Math.round(v*16);
+  if(o%4===0)return frac(o/16)+"\u00a0lb";
+  return (o>=16?Math.floor(o/16)+"\u00a0lb ":"")+(o%16)+"\u00a0oz";
+}
 function fmtU(kind,v){
   var es=S.lang==="es", m=S.units==="metric";
   if(kind==="F"){if(!m)return v+"°F";var c=(v-32)*5/9;return (v>=250?rnd(c,5):Math.round(c))+"°C"}
   if(kind==="in")return m?(Math.round(v*2.54*2)/2)+" cm":frac(v)+"\u00a0"+(es?"pulg":"in");
-  if(kind==="cup")return m?ml(v*240):cups(v);
-  if(kind==="tbsp")return m?ml(v*15):tbsps(v);
-  if(kind==="tsp")return m?ml(v*5):tsps(v);
+  if(kind==="cup")return cups(v);
+  if(kind==="tbsp")return tbsps(v);
+  if(kind==="tsp")return tsps(v);
   if(kind==="oz")return m?gr(v*28.35):frac(v)+"\u00a0oz";
-  if(kind==="lb")return m?gr(v*453.6):frac(v)+"\u00a0lb";
+  if(kind==="lb")return m?gr(v*453.6):pounds(v);
   return String(v);
 }
 // Replaces {F:375} {cup:0.5} {tbsp:2} etc. Quantities scale with servings. Temperatures, lengths and {oz!:5} style fixed amounts do not.
@@ -219,14 +224,14 @@ function amount(i,scale){
   if(i.w)q=Math.ceil(q-0.001);
   if(i.u==="")return frac(q);
   var fours=q>=4&&Math.abs(q/4-Math.round(q/4))<.01;
-  if(S.units==="us"&&i.u==="cup"&&fours)return Math.round(q/4)+" qt ("+fmtU("cup",q)+")";
-  if(S.units==="us"&&i.u==="tbsp"&&fours)return fmtU("cup",q/16)+" ("+fmtU("tbsp",q)+")";
+  if(i.u==="tbsp"&&fours)return fmtU("cup",q/16)+" ("+fmtU("tbsp",q)+")";
   return fmtU(i.u,q);
 }
 function iname(i,scale){
   var q=i.q*scale; if(i.w)q=Math.ceil(q-0.001);
   return i.one&&q<=1.001?i.one:i.n;
 }
+function of(i,a){return S.lang==="es"&&a&&i.u?"de ":""}
 function dm(m){if(m<60)return (m%1?frac(m):m)+" "+u("min");var h=Math.floor(m/60),r=m%60;return h+" h"+(r?" "+r+" "+u("min"):"")}
 function dots(n){return "●".repeat(n)+"○".repeat(5-n)}
 function total(r){return r.prep+r.cook+r.rest}
@@ -363,12 +368,12 @@ function detailView(r){
     var nav='<nav class="snav" id="snav"><button data-go="sec-shop">'+u("shopShort")+'</button>'+r.sections.map(function(s,i){return '<button data-go="sec-'+i+'">'+esc(L(s.t))+'</button>'}).join("")+'</nav>';
 
     var shop='<section class="panel" id="sec-shop" data-sec><h3>'+esc(u("shopping"))+' <button id="clr">'+esc(u("clear"))+'</button></h3>'+r.groups.map(function(g){
-      return '<div class="group"><h4>'+esc(L(g.t))+'</h4><ul class="shop">'+g.items.map(function(i){var a=amount(i,scale);return '<li class="'+(checked[i.k]?"done":"")+'"><label><input type="checkbox" data-k="'+i.k+'"'+(checked[i.k]?" checked":"")+'><span><span class="txt">'+(a?'<span class="amt">'+esc(a)+'</span> ':'')+tx(iname(i,scale),scale)+'</span>'+(i.h?'<span class="hint">'+tx(i.h,scale)+'</span>':'')+'</span></label></li>'}).join("")+'</ul></div>'}).join("")+'</section>';
+      return '<div class="group"><h4>'+esc(L(g.t))+'</h4><ul class="shop">'+g.items.map(function(i){var a=amount(i,scale);return '<li class="'+(checked[i.k]?"done":"")+'"><label><input type="checkbox" data-k="'+i.k+'"'+(checked[i.k]?" checked":"")+'><span><span class="txt">'+(a?'<span class="amt">'+esc(a)+'</span> ':'')+of(i,a)+tx(iname(i,scale),scale)+'</span>'+(i.h?'<span class="hint">'+tx(i.h,scale)+'</span>':'')+'</span></label></li>'}).join("")+'</ul></div>'}).join("")+'</section>';
 
     var method=r.sections.map(function(sec,si){
       return '<section class="panel sec" id="sec-'+si+'" data-sec><h3><span>'+esc(L(sec.t))+'</span><span class="prog" data-prog="'+si+'"></span></h3><ol class="steps">'+sec.steps.map(function(s,ti){
         var key=si+"-"+ti; num++;
-        var need=s.use?'<div class="needlbl">'+u("need")+'</div><ul class="need">'+s.use.map(function(ref){var i=typeof ref==="string"?items[ref]:ref;var a=amount(i,scale);return '<li>'+(a?'<b>'+esc(a)+'</b> ':'')+tx(iname(i,scale),scale)+'</li>'}).join("")+'</ul>':'';
+        var need=s.use?'<div class="needlbl">'+u("need")+'</div><ul class="need">'+s.use.map(function(ref){var i=typeof ref==="string"?items[ref]:ref;var a=amount(i,scale);return '<li>'+(a?'<b>'+esc(a)+'</b> ':'')+of(i,a)+tx(iname(i,scale),scale)+'</li>'}).join("")+'</ul>':'';
         var btns=timerList(s).map(function(tm,k){return '<button class="tbtn" data-tid="'+r.id+'|'+key+'|'+k+'" data-si="'+si+'" data-ti="'+ti+'" data-k="'+k+'" data-idle="'+esc(u("start")+' '+(tm.l?L(tm.l)+' ':'')+dm(tm.min))+'"></button>'}).join("");
         return '<li class="step'+(done[key]?" done":"")+'" id="st-'+key+'" data-key="'+key+'"><div class="num">'+(done[key]?"✓":num)+'</div><h4>'+tx(s.t)+'</h4><p class="x">'+tx(s.x,scale)+'</p>'+need+(s.chef?'<div class="tip"><b>'+u("chef")+'</b>'+tx(s.chef,scale)+'</div>':'')+(s.temp?'<div class="badges"><span class="badge">🌡 '+tx(s.temp)+'</span></div>':'')+'<div class="actions">'+btns+'<button class="dbtn" data-num="'+num+'">'+(done[key]?u("marked"):u("mark"))+'</button></div></li>'}).join("")+'</ol></section>'}).join("");
 
