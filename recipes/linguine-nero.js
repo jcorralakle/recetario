@@ -1,39 +1,54 @@
-(window.RECIPES = window.RECIPES || []).push({
+(function(t){(window.RECIPES = window.RECIPES || []).push({
   id: "linguine-nero-shrimp", img: "assets/linguine-nero.jpg",
-  title: {en: "Linguine Nero with Shrimp", es: "Linguine Nero con Camarones"},
-  tagline: {en: "Garlic and cayenne shrimp tossed with squid ink pasta in a glossy black sauce.", es: "Camarones con ajo y cayena mezclados con pasta en salsa negra brillante de tinta de calamar."},
-  category: {en: "Main / Pasta", es: "Plato fuerte / Pasta"},
+  title: t("Linguine Nero with Shrimp", "Linguine Nero con Camarones"),
+  tagline: t("Garlic and cayenne shrimp tossed with squid ink pasta in a glossy black sauce.", "Camarones con ajo y cayena con pasta en salsa negra brillante de tinta de calamar."),
+  category: t("Main / Pasta", "Plato fuerte / Pasta"),
+  family: t("It's my Dad's favorite.", "Es el favorito de mi Papá."),
   prep: 15, cook: 20, rest: 0, complexity: 2, servings: 4,
   video: "https://youtu.be/TLJh4wmS3wI",
-  videoBy: {en: "Cozinha à la Carte", es: "Cozinha à la Carte"},
-  adapt: {en: "Adapted by the chef from Jorge's method for this cookbook.", es: "Adaptada por el chef a partir del método de Jorge para este recetario."},
+  videoBy: "Cozinha à la Carte",
   source: "https://youtu.be/TLJh4wmS3wI",
-  ingredients: [
-    {q:1, u:"lb", n:{en:"linguine or spaghetti", es:"linguine o espagueti"}},
-    {q:1, u:"lb", n:{en:"large shrimp, peeled and deveined, patted dry", es:"camarones grandes, pelados y desvenados, secos con papel"}},
-    {q:0.25, u:"cup", n:{en:"olive oil", es:"aceite de oliva"}},
-    {q:4, u:"", n:{en:"garlic cloves, finely chopped", es:"dientes de ajo, picados finos"}},
-    {q:1, u:"tbsp", n:{en:"salt for the pasta water, plus", es:"sal para el agua de la pasta, más"}, h:{en:"The pasta water should taste like the sea.", es:"El agua de la pasta debe saber a mar."}},
-    {q:0.5, u:"tsp", n:{en:"salt for the shrimp", es:"sal para los camarones"}, h:{en:"Low on purpose. The ink paste is salty.", es:"Poca a propósito. La pasta de tinta es salada."}},
-    {q:0.5, u:"tsp", n:{en:"black pepper", es:"pimienta negra"}},
-    {q:0.25, u:"tsp", n:{en:"cayenne pepper", es:"pimienta de cayena"}, h:{en:"Use 1/4 tsp for gentle heat. Go to 1/2 tsp for spicy.", es:"Usa 1/4 de cucharadita para picor suave. Sube a 1/2 para picante."}},
-    {q:1, u:"tsp", n:{en:"squid ink paste", es:"pasta de tinta de calamar"}, h:{en:"Start with 1 tsp. Add a second only after tasting.", es:"Empieza con 1 cucharadita. Añade una segunda solo después de probar."}},
-    {q:1, u:"", n:{en:"lemon, for squeezing at the end", es:"limón, para exprimir al final"}},
-    {q:0, u:"", n:{en:"chopped parsley, optional", es:"perejil picado, opcional"}}
+  groups: [
+    {t: t("Pasta", "Pasta"), items: [
+      {k:"pasta", q:1, u:"lb", n:t("linguine or spaghetti", "linguine o espagueti")},
+      {k:"pastasalt", q:1, u:"tbsp", n:t("salt, for the pasta water", "sal, para el agua de la pasta")}
+    ]},
+    {t: t("Shrimp", "Camarones"), items: [
+      {k:"shrimp", q:1, u:"lb", n:t("large shrimp, peeled and deveined", "camarones grandes, pelados y desvenados")},
+      {k:"oil1", q:2, u:"tbsp", n:t("olive oil", "aceite de oliva")},
+      {k:"salt", q:0.5, u:"tsp", n:t("salt", "sal"), h:t("Low on purpose. The ink paste is salty.", "Poca a propósito. La tinta es salada.")},
+      {k:"pepper", q:0.5, u:"tsp", n:t("black pepper", "pimienta negra")},
+      {k:"cayenne", q:0.25, u:"tsp", n:t("cayenne pepper", "pimienta de cayena"), h:t("Use up to {tsp:0.5} for spicy.", "Usa hasta {tsp:0.5} si lo quieres picante.")}
+    ]},
+    {t: t("Ink sauce", "Salsa de tinta"), items: [
+      {k:"oil2", q:2, u:"tbsp", n:t("olive oil", "aceite de oliva")},
+      {k:"garlic", one:t("garlic clove", "diente de ajo"), w:1, q:4, u:"", n:t("garlic cloves", "dientes de ajo")},
+      {k:"ink", q:1, u:"tsp", n:t("squid ink paste", "pasta de tinta de calamar"), h:t("Add a second spoon only after tasting.", "Agrega una segunda solo después de probar.")}
+    ]},
+    {t: t("Serving", "Para servir"), items: [
+      {k:"lemon", q:1, u:"", n:t("lemon", "limón amarillo")},
+      {k:"parsley", q:2, u:"tbsp", n:t("chopped parsley, optional", "perejil picado, opcional")}
+    ]}
   ],
-  steps: [
-    {t:{en:"Boil the pasta", es:"Hierve la pasta"}, x:{en:"Bring a large pot of water to a boil and add {tbsp:1} salt. Cook the pasta 2 minutes less than the box says. Before draining, save {cup:1} of the pasta water. Keep the pasta in the pot.", es:"Lleva una olla grande de agua a hervir y agrega {tbsp:1} de sal. Cocina la pasta 2 minutos menos de lo que indica la caja. Antes de colar, guarda {cup:1} del agua de la pasta. Deja la pasta en la olla."}, chef:{en:"It finishes cooking in the pan, so pull it early.", es:"Termina de cocinarse en el sartén, así que sácala antes."}},
-    {t:{en:"Make the ink water", es:"Prepara el agua de tinta"}, x:{en:"Stir {tsp:1} squid ink paste into {cup:0.5} of the hot pasta water until it turns fully black. Set aside.", es:"Disuelve {tsp:1} de pasta de tinta de calamar en {cup:0.5} del agua caliente de la pasta hasta que quede totalmente negra. Reserva."}, chef:{en:"Dissolving it first spreads the ink evenly and avoids clumps.", es:"Disolverla primero reparte la tinta parejo y evita grumos."}},
-    {t:{en:"Warm the garlic", es:"Calienta el ajo"}, x:{en:"Warm {cup:0.25} olive oil and the chopped garlic in a large wide pan over medium heat for about 1 minute, until fragrant.", es:"Calienta {cup:0.25} de aceite de oliva con el ajo picado en un sartén grande y ancho a fuego medio por 1 minuto, hasta que huela rico."}, min:1, temp:{en:"Medium heat", es:"Fuego medio"}, chef:{en:"Do not let the garlic brown. Browned garlic turns bitter.", es:"No dejes que el ajo se dore. El ajo dorado amarga."}},
-    {t:{en:"Cook the shrimp", es:"Cocina los camarones"}, x:{en:"Add the shrimp with {tsp:0.5} salt, {tsp:0.5} black pepper and {tsp:0.25} cayenne. Cook 2 to 3 minutes per side, until pink and curled into a loose C.", es:"Agrega los camarones con {tsp:0.5} de sal, {tsp:0.5} de pimienta negra y {tsp:0.25} de cayena. Cocina de 2 a 3 minutos por lado, hasta que estén rosados y curvados en una C suelta."}, min:5, chef:{en:"A tight O means overcooked.", es:"Una O cerrada significa que se pasaron."}},
-    {t:{en:"Add the ink water", es:"Agrega el agua de tinta"}, x:{en:"Pour in the ink water and let it bubble for 1 minute. Taste it. If it needs salt, add a pinch now.", es:"Vierte el agua de tinta y deja que burbujee 1 minuto. Pruébala. Si le falta sal, agrega una pizca ahora."}, min:1},
-    {t:{en:"Toss with the pasta", es:"Mezcla con la pasta"}, x:{en:"Add the drained pasta straight into the pan. Toss for 1 to 2 minutes over medium heat, adding the remaining pasta water a splash at a time until the sauce coats every noodle.", es:"Agrega la pasta colada directamente al sartén. Mezcla de 1 a 2 minutos a fuego medio, añadiendo el resto del agua de la pasta poco a poco hasta que la salsa cubra cada fideo."}, chef:{en:"Taste before serving and adjust the salt at the end, not the beginning.", es:"Prueba antes de servir y ajusta la sal al final, no al principio."}},
-    {t:{en:"Finish and serve", es:"Termina y sirve"}, x:{en:"Squeeze the lemon over the pasta, top with chopped parsley and serve right away.", es:"Exprime el limón sobre la pasta, cubre con perejil picado y sirve de inmediato."}}
+  sections: [
+    {t: t("Prep", "Preparación"), steps: [
+      {t:t("Start the water", "Pon el agua"), x:t("Put a large pot of water on to boil.", "Pon a hervir una olla grande de agua.")},
+      {t:t("Season the shrimp", "Sazona los camarones"), x:t("Pat the shrimp very dry and season them.", "Seca muy bien los camarones y sazónalos."), use:["shrimp","salt","pepper","cayenne"]},
+      {t:t("Chop", "Pica"), x:t("Chop the garlic finely. Chop the parsley.", "Pica finamente el ajo. Pica el perejil."), use:["garlic","parsley"]}
+    ]},
+    {t: t("Pasta and shrimp", "Pasta y camarones"), steps: [
+      {t:t("Drop the pasta", "Echa la pasta"), x:t("When the water boils, add the salt and pasta. Cook it 2 minutes less than the box says.", "Cuando hierva el agua, agrega la sal y la pasta. Cocínala 2 minutos menos de lo que dice la caja."), use:["pasta","pastasalt"]},
+      {t:t("Sear the shrimp", "Sella los camarones"), x:t("While the pasta boils, heat the oil in a large wide pan over medium-high. Sear the shrimp 1 minute per side, then move them to a plate.", "Mientras hierve la pasta, calienta el aceite en un sartén grande y ancho a fuego medio alto. Sella los camarones 1 minuto por lado y pásalos a un plato."), use:["oil1","shrimp"], min:1, temp:t("Medium-high", "Fuego medio alto"), chef:t("They finish in the sauce, so pull them early.", "Terminan de cocinarse en la salsa. Sácalos pronto.")}
+    ]},
+    {t: t("Ink sauce", "Salsa de tinta"), steps: [
+      {t:t("Warm the garlic", "Calienta el ajo"), x:t("Turn the heat to medium. Warm the oil and garlic in the same pan for 1 minute. Do not brown it.", "Baja a fuego medio. Calienta el aceite y el ajo en el mismo sartén 1 minuto. No lo dores."), use:["oil2","garlic"], min:1, temp:t("Medium", "Fuego medio")},
+      {t:t("Make the ink water", "Prepara el agua de tinta"), x:t("Scoop out {cup:1} of pasta water. Stir the ink into {cup:0.5} of it until fully black. Keep the rest.", "Saca {cup:1} del agua de la pasta. Disuelve la tinta en {cup:0.5} hasta que quede negra. Guarda el resto."), use:["ink"]},
+      {t:t("Bubble the sauce", "Hierve la salsa"), x:t("Pour the ink water into the pan, let it bubble 1 minute and taste.", "Vierte el agua de tinta en el sartén, deja burbujear 1 minuto y prueba."), min:1},
+      {t:t("Toss it all", "Mezcla todo"), x:t("Drain the pasta and add it to the pan with the shrimp. Toss 1 to 2 minutes, adding pasta water a splash at a time, until the sauce coats the noodles and the shrimp are opaque all the way through.", "Escurre la pasta y agrégala al sartén con los camarones. Mezcla de 1 a 2 minutos, con chorritos de agua de la pasta, hasta que la salsa cubra la pasta y los camarones estén opacos por dentro."), min:1, chef:t("Adjust the salt now, at the end.", "Ajusta la sal ahora, al final.")}
+    ]},
+    {t: t("Serve", "Servir"), steps: [
+      {t:t("Finish and serve", "Termina y sirve"), x:t("Squeeze the lemon over the pasta, top with parsley and serve right away.", "Exprime el limón sobre la pasta, cubre con perejil y sirve de inmediato."), use:["lemon","parsley"]}
+    ]}
   ],
-  notes: [
-    {en:"Squid ink paste is salty. Taste the sauce before adding more salt or more ink.", es:"La pasta de tinta de calamar es salada. Prueba la salsa antes de añadir más sal o más tinta."},
-    {en:"If the dish ends up too salty, a squeeze of lemon and a splash more pasta water balance it.", es:"Si queda muy salado, un chorrito de limón y un poco más de agua de la pasta lo equilibran."},
-    {en:"Pat the shrimp dry so they sear instead of steam.", es:"Seca bien los camarones para que se sellen en vez de cocerse al vapor."},
-    {en:"The shrimp time and the ink amount are my estimates. Adjust to your taste.", es:"El tiempo de los camarones y la cantidad de tinta son estimados míos. Ajusta a tu gusto."}
-  ]
-});
+  notes: [t("Too salty? A squeeze of lemon and a splash of pasta water balance it.", "¿Quedó salada? Un poco de limón y agua de la pasta la equilibran.")]
+});})(function(en,es){return {en:en,es:es};});

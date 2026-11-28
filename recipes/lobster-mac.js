@@ -1,39 +1,59 @@
-(window.RECIPES = window.RECIPES || []).push({
+(function(t){(window.RECIPES = window.RECIPES || []).push({
   id: "capital-grille-lobster-mac", img: "assets/lobster-mac.jpg",
-  title: {en: "Capital Grille Lobster Mac & Cheese", es: "Macarrones con Queso y Langosta estilo Capital Grille"},
-  tagline: {en: "Five cheeses, campanelle, poached cold water lobster.", es: "Cinco quesos, pasta campanelle y langosta de agua fría escalfada."},
-  category: {en: "Side dish / Steakhouse", es: "Guarnición / Steakhouse"},
-  prep: 25, cook: 25, rest: 5, complexity: 3, servings: 6,
+  title: t("Capital Grille Lobster Mac & Cheese", "Macarrones con Queso y Langosta estilo Capital Grille"),
+  tagline: t("Five cheeses, campanelle and poached cold water lobster.", "Cinco quesos, pasta campanelle y langosta de agua fría."),
+  category: t("Main course / Steakhouse", "Plato fuerte / Steakhouse"),
+  family: t("A favorite of many. Spectacular for special occasions.", "Favorito de muchos. Espectacular para momentos especiales."),
+  prep: 25, cook: 55, rest: 5, complexity: 3, servings: 4, modes: {main: 4, side: 6},
   video: "https://www.youtube.com/watch?v=OpWUBUYO85A&list=PLA7C_BM60ABJmXoxNXjnqJBXZrmn0RT22&index=12",
   videoBy: "Restaurant Recipe Recreations",
   source: "https://www.restaurantreciperecreations.com/the-capital-grille-lobster-mac-cheese/",
-  ingredients: [
-    {q:4, u:"", n:{en:"cold water (Maine) lobster tails, {oz:5} each", es:"colas de langosta de agua fría (Maine), de {oz:5} cada una"}, h:{en:"Thaw fully if frozen. Florida tails turn tough.", es:"Descongélalas por completo si están congeladas. Las colas de Florida quedan duras."}},
-    {q:1, u:"lb", n:{en:"campanelle pasta (Barilla)", es:"pasta campanelle (Barilla)"}, h:{en:"Cavatappi works if you cannot find it.", es:"Si no la encuentras, sirve el cavatappi."}},
-    {q:4, u:"cup", n:{en:"heavy cream", es:"crema de leche para batir"}},
-    {q:8, u:"oz", n:{en:"creamy Havarti, freshly grated", es:"queso Havarti cremoso, recién rallado"}, h:{en:"About {cup:2} grated. Grate it yourself.", es:"Unas {cup:2} rallado. Rállalo tú mismo."}},
-    {q:8, u:"oz", n:{en:"Grana Padano, freshly grated", es:"Grana Padano, recién rallado"}, h:{en:"About {cup:2}, finely grated.", es:"Unas {cup:2}, rallado fino."}},
-    {q:8, u:"oz", n:{en:"mascarpone, softened", es:"mascarpone, a temperatura ambiente"}, h:{en:"About {cup:1}. Pull it from the fridge 30 min early.", es:"Unas {cup:1}. Sácalo del refrigerador 30 min antes."}},
-    {q:2, u:"oz", n:{en:"sharp white cheddar, freshly grated", es:"queso cheddar blanco fuerte, recién rallado"}, h:{en:"About {cup:0.5}.", es:"Unas {cup:0.5}."}},
-    {q:0.5, u:"cup", n:{en:"Parmesan, freshly grated", es:"queso Parmesano, recién rallado"}, h:{en:"For the topping.", es:"Para la cubierta."}},
-    {q:0.5, u:"cup", n:{en:"unseasoned panko breadcrumbs", es:"pan rallado panko sin sazonar"}},
-    {q:2, u:"tbsp", n:{en:"unsalted butter, melted", es:"mantequilla sin sal, derretida"}},
-    {q:0, u:"", n:{en:"kosher salt", es:"sal kosher"}, h:{en:"For the pasta water, plus a pinch for the sauce.", es:"Para el agua de la pasta, más una pizca para la salsa."}}
+  groups: [
+    {t: t("Lobster and stock", "Langosta y caldo"), items: [
+      {k:"tails", one:t("cold water (Maine) lobster tail, {oz!:5}", "cola de langosta de agua fría (Maine), de {oz!:5}"), q:4, u:"", w:1, n:t("cold water (Maine) lobster tails, {oz!:5} each", "colas de langosta de agua fría (Maine), de {oz!:5} cada una"), h:t("Thaw fully if frozen. Florida tails turn tough.", "Descongélalas por completo. Las colas de Florida quedan duras.")}
+    ]},
+    {t: t("Pasta", "Pasta"), items: [
+      {k:"pasta", q:0.5, u:"lb", n:t("campanelle pasta", "pasta campanelle"), h:t("Cavatappi also works.", "El cavatappi también sirve.")},
+      {k:"pastasalt", q:1, u:"tbsp", n:t("kosher salt, for the pasta water", "sal kosher, para el agua de la pasta")}
+    ]},
+    {t: t("Cheese sauce", "Salsa de queso"), items: [
+      {k:"cream", q:2, u:"cup", n:t("heavy cream", "crema para batir")},
+      {k:"havarti", q:4, u:"oz", n:t("creamy Havarti", "queso Havarti cremoso")},
+      {k:"grana", q:4, u:"oz", n:t("Grana Padano", "queso Grana Padano")},
+      {k:"masc", q:4, u:"oz", n:t("mascarpone", "mascarpone")},
+      {k:"cheddar", q:1, u:"oz", n:t("sharp white cheddar", "queso cheddar blanco fuerte")},
+      {k:"salt", q:0, u:"", n:t("a pinch of kosher salt", "una pizca de sal kosher")}
+    ]},
+    {t: t("Topping", "Cubierta"), items: [
+      {k:"panko", q:0.25, u:"cup", n:t("unseasoned panko breadcrumbs", "pan panko sin sazonar")},
+      {k:"parm", q:0.25, u:"cup", n:t("freshly grated Parmesan", "queso Parmesano recién rallado")},
+      {k:"butter", q:1, u:"tbsp", n:t("unsalted butter, melted, for the crumbs", "mantequilla sin sal derretida, para el panko")},
+      {k:"brush", q:0.5, u:"tbsp", n:t("unsalted butter, melted, to brush the lobster", "mantequilla sin sal derretida, para barnizar la langosta")}
+    ]}
   ],
-  steps: [
-    {t:{en:"Boil the pasta short", es:"Hierve la pasta menos tiempo"}, x:{en:"Bring a large pot of well salted water to a boil. Cook the campanelle 3 minutes less than the al dente time on the box. It finishes in the oven, so it must be very firm. Drain, rinse with cold water, set aside.", es:"Lleva a hervor una olla grande con agua bien salada. Cocina la campanelle 3 minutos menos que el tiempo al dente de la caja. Termina de cocinarse en el horno, así que debe quedar muy firme. Escurre, enjuaga con agua fría y reserva."}},
-    {t:{en:"Poach the lobster", es:"Escalfa la langosta"}, x:{en:"Remove the shells and discard them. Poach the tails in {in:1.5} of simmering water for 3 minutes, until bright red and just starting to curl.", es:"Quita los caparazones y deséchalos. Escalfa las colas en {in:1.5} de agua a fuego lento por 3 minutos, hasta que estén rojo brillante y apenas empiecen a enroscarse."}, min:3, chef:{en:"Do not boil hard. Pull at {F:140} internal if you have a thermometer.", es:"No hiervas fuerte. Retira a {F:140} de temperatura interna si tienes termómetro."}},
-    {t:{en:"Dry and chop", es:"Seca y corta"}, x:{en:"Lift the lobster out, pat it dry so the dish does not go watery, and cut into {in:1} chunks. Set aside.", es:"Saca la langosta, sécala con papel para que el plato no quede aguado y córtala en trozos de {in:1}. Reserva."}},
-    {t:{en:"Preheat and start the cream", es:"Precalienta y empieza con la crema"}, x:{en:"Preheat the oven to {F:375} with a rack in the center. In a large sauté pan, bring the {cup:4} of cream to a gentle simmer.", es:"Precalienta el horno a {F:375} con la rejilla en el centro. En un sartén grande, lleva las {cup:4} de crema a fuego lento."}, temp:{en:"{F:375} oven", es:"Horno a {F:375}"}},
-    {t:{en:"Melt the cheeses", es:"Derrite los quesos"}, x:{en:"Whisk in the Havarti, mascarpone, white cheddar and Grana Padano. Keep whisking until every bit is melted. Then hold on low heat for 5 minutes, until the sauce clings to the back of a spoon.", es:"Incorpora con batidor el Havarti, el mascarpone, el cheddar y el Grana Padano. Sigue batiendo hasta que todo se derrita. Luego mantén a fuego bajo 5 minutos, hasta que la salsa se pegue al dorso de una cuchara."}, min:5, temp:{en:"Low heat", es:"Fuego bajo"}, chef:{en:"Keep it at a gentle simmer. A hard boil can make the sauce grainy.", es:"Mantenla a fuego lento. Un hervor fuerte puede dejar la salsa granulosa."}},
-    {t:{en:"Combine", es:"Mezcla"}, x:{en:"Add the pasta and two thirds of the lobster to the sauce. Mix well and move to a non-stick casserole dish. Lay the rest of the lobster on top.", es:"Agrega la pasta y dos tercios de la langosta a la salsa. Mezcla bien y pasa a una cacerola antiadherente. Coloca el resto de la langosta encima."}},
-    {t:{en:"Make the topping", es:"Prepara la cubierta"}, x:{en:"Stir the panko, Parmesan and melted butter together until every crumb is moist. Spread evenly over the casserole.", es:"Mezcla el panko, el Parmesano y la mantequilla derretida hasta que cada migaja quede húmeda. Extiende parejo sobre la cacerola."}},
-    {t:{en:"Bake", es:"Hornea"}, x:{en:"Bake on the center rack for 10 to 15 minutes, until the edges bubble and the crumbs are golden brown.", es:"Hornea en la rejilla del centro de 10 a 15 minutos, hasta que los bordes burbujeen y las migajas estén doradas."}, min:10, temp:{en:"{F:375}", es:"{F:375}"}, chef:{en:"Check at 10 minutes. The video cook pulled hers then.", es:"Revisa a los 10 minutos. La cocinera del video la sacó en ese momento."}},
-    {t:{en:"Rest", es:"Reposa"}, x:{en:"Rest 5 minutes before serving so the sauce sets and is not runny.", es:"Deja reposar 5 minutos antes de servir para que la salsa espese y no quede líquida."}, min:5}
+  sections: [
+    {t: t("Prep", "Preparación"), steps: [
+      {t:t("Grate the cheese", "Ralla el queso"), x:t("Grate the cheeses from the block. Leave the mascarpone out to soften.", "Ralla los quesos de bloque. Deja el mascarpone afuera para que se suavice."), use:["havarti","grana","cheddar","masc"], chef:t("Bagged shredded cheese does not melt smooth.", "El queso rallado de bolsa no se derrite suave.")},
+      {t:t("Shell the lobster", "Pela la langosta"), x:t("Cut along the top of each shell with kitchen shears and pull out the raw meat. Keep the shells.", "Corta cada caparazón por arriba con tijeras de cocina y saca la carne cruda. Guarda los caparazones."), use:["tails"]}
+    ]},
+    {t: t("Lobster", "Langosta"), steps: [
+      {t:t("Poach 2 minutes", "Escalfa 2 minutos"), x:t("Bring {in:1.5} of water to a gentle simmer. Poach the meat 2 minutes and lift it out. Keep the water in the pot.", "Lleva {in:1.5} de agua a hervor suave. Escalfa la carne 2 minutos y sácala. Deja el agua en la olla."), min:2, temp:t("Gentle simmer", "Hervor suave"), chef:t("It finishes in the oven. Do not boil it hard.", "Termina de cocinarse en el horno. No la hiervas fuerte.")},
+      {t:t("Cut and chill", "Corta y refrigera"), x:t("Pat the lobster dry and cut it into {in:1} chunks. Split into two equal halves and refrigerate until you assemble.", "Seca la langosta y córtala en trozos de {in:1}. Divide en dos mitades iguales y refrigera hasta armar.")},
+      {t:t("Make the stock", "Haz el caldo"), x:t("Put the shells back in the poaching water, adding water to just cover them. Simmer 20 to 30 minutes, then strain.", "Regresa los caparazones al agua de cocción y agrega agua apenas para cubrirlos. Hierve suave de 20 a 30 minutos y cuela."), min:20, temp:t("Simmer", "Hervor suave")}
+    ]},
+    {t: t("Pasta", "Pasta"), steps: [
+      {t:t("Boil the pasta short", "Hierve la pasta menos tiempo"), x:t("Boil the pasta in salted water 3 minutes less than the al dente time on the box. Drain, rinse with cold water and set aside.", "Cocina la pasta en agua con sal 3 minutos menos que el tiempo al dente de la caja. Escurre, enjuaga con agua fría y reserva."), use:["pasta","pastasalt"], chef:t("Do this while the stock simmers.", "Hazlo mientras hierve el caldo.")}
+    ]},
+    {t: t("Sauce", "Salsa"), steps: [
+      {t:t("Heat the oven and cream", "Calienta el horno y la crema"), x:t("Heat the oven to {F:375} with the rack in the center. Bring the cream to a gentle simmer in a large sauté pan, then turn the heat to low.", "Calienta el horno a {F:375} con la rejilla al centro. Lleva la crema a hervor suave en un sartén grande y baja el fuego."), use:["cream"], temp:t("Oven {F:375}", "Horno {F:375}")},
+      {t:t("Melt the cheeses", "Derrite los quesos"), x:t("On low heat, add the cheeses a handful at a time and whisk until each one melts. Add the salt and {tbsp:1} to {tbsp:2} of lobster stock. Hold on low 5 minutes, until the sauce coats the back of a spoon.", "A fuego bajo, agrega los quesos por puños y bate hasta que cada uno se derrita. Agrega la sal y de {tbsp:1} a {tbsp:2} de caldo de langosta. Mantén 5 minutos a fuego bajo, hasta que la salsa cubra el dorso de una cuchara."), use:["havarti","grana","cheddar","masc","salt"], min:5, temp:t("Low heat", "Fuego bajo"), chef:t("Taste before adding more salt. The cheese has plenty.", "Prueba antes de agregar más sal. El queso ya tiene bastante.")}
+    ]},
+    {t: t("Bake", "Horno"), steps: [
+      {t:t("Fill the dish", "Llena el refractario"), x:t("Mix the pasta and one half of the lobster into the sauce. Pour into an oven-safe dish.", "Mezcla la pasta y una mitad de la langosta con la salsa. Pasa a un refractario para horno."), chef:t("Use a 2 quart dish for 4 main plates and a 4 quart dish for 8.", "Usa un refractario de 2 litros para 4 platos fuertes y de 4 litros para 8.")},
+      {t:t("Add the topping", "Pon la cubierta"), x:t("Stir the panko, Parmesan and butter until every crumb is moist and spread it over the pasta. Set the other half of the lobster on top and brush it with butter.", "Mezcla el panko, el Parmesano y la mantequilla hasta humedecer todo y repártelo sobre la pasta. Pon encima la otra mitad de la langosta y barnízala con mantequilla."), use:["panko","parm","butter","brush"]},
+      {t:t("Bake", "Hornea"), x:t("Bake 10 to 15 minutes, until the edges bubble, the crumbs are golden and the center reads {F:165}.", "Hornea de 10 a 15 minutos, hasta que las orillas burbujeen, el panko esté dorado y el centro marque {F:165}."), min:10, temp:t("{F:375}", "{F:375}")},
+      {t:t("Rest and serve", "Reposa y sirve"), x:t("Rest 5 minutes so the sauce sets, then serve.", "Deja reposar 5 minutos para que la salsa espese y sirve."), min:5}
+    ]}
   ],
-  notes: [
-    {en:"The channel does not state a serving count. Six is an estimate; the restaurant lists it as a side for four.", es:"El canal no indica cuántas porciones rinde. Seis es un estimado; el restaurante lo ofrece como guarnición para cuatro."},
-    {en:"The sauce is rich on purpose. Taste before adding any salt. The cheeses carry plenty.", es:"La salsa es rica a propósito. Prueba antes de agregar sal. Los quesos aportan bastante."},
-    {en:"Chef's tip: grate cheese from the block. Pre-shredded cheese has starch that stops it melting smooth.", es:"Consejo del chef: ralla el queso de un bloque. El queso rallado de bolsa tiene almidón que impide que se derrita suave."}
-  ]
-});
+  notes: [t("Extra lobster stock freezes well for soups or risotto.", "El caldo de langosta que sobre se congela bien para sopas o risotto.")]
+});})(function(en,es){return {en:en,es:es};});

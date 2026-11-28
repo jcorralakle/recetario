@@ -1,49 +1,60 @@
-(window.RECIPES = window.RECIPES || []).push({
+(function(t){(window.RECIPES = window.RECIPES || []).push({
   id: "coctel-camaron-chapala", img: "assets/coctel-camaron.jpg",
-  title: {en: "Chapala-Style Shrimp Cocktail", es: "Coctel de Camarón Estilo Chapala"},
-  tagline: {en: "Cold poached shrimp in a tangy tomato, orange soda and chipotle sauce, topped with avocado.", es: "Camarón cocido y frío en salsa de tomate con refresco de naranja y chipotle, coronado con aguacate."},
-  category: {en: "Appetizer / Seafood", es: "Entrada / Mariscos"},
+  title: t("Chapala-Style Shrimp Cocktail", "Coctel de Camarón Estilo Chapala"),
+  tagline: t("Cold poached shrimp in a tangy tomato, orange soda and chipotle sauce, topped with avocado.", "Camarón cocido y frío en salsa de tomate con refresco de naranja y chipotle, coronado con aguacate."),
+  category: t("Appetizer / Seafood", "Entrada / Mariscos"),
+  family: t("My Comadre Nancy's favorite 😊", "El favorito de mi Comadre Nancy 😊"),
   prep: 25, cook: 25, rest: 30, complexity: 2, servings: 6,
   video: "https://www.youtube.com/watch?v=Wc-fGygcHp0",
-  videoBy: {en: "the YouTube video", es: "el video de YouTube"},
-  adapt: {en: "Ingredients from Jorge, method from the video, adapted by the chef.", es: "Ingredientes de Jorge, método del video, adaptado por el chef."},
+  videoBy: t("the YouTube video", "el video de YouTube"),
   source: "https://www.youtube.com/watch?v=Wc-fGygcHp0",
-  ingredients: [
-    {q:1.5, u:"lb", n:{en:"raw shrimp, peeled and deveined", es:"camarón crudo, pelado y desvenado"}},
-    {q:6, u:"cup", n:{en:"water, to poach the shrimp", es:"agua, para cocer el camarón"}, h:{en:"Chef's amount. You will save some of this broth for the sauce.", es:"Cantidad del chef. Guardarás parte de este caldo para la salsa."}},
-    {q:0.25, u:"", n:{en:"white onion, in one piece (for poaching)", es:"cebolla blanca, en un trozo (para cocer)"}},
-    {q:2, u:"", n:{en:"garlic cloves", es:"dientes de ajo"}},
-    {q:2, u:"", n:{en:"bay leaves", es:"hojas de laurel"}},
-    {q:8, u:"", n:{en:"black peppercorns", es:"pimientas negras enteras"}},
-    {q:1.25, u:"tsp", n:{en:"salt", es:"sal"}},
-    {q:1.5, u:"cup", n:{en:"ketchup", es:"salsa cátsup (ketchup)"}},
-    {q:0.25, u:"cup", n:{en:"fresh lime juice", es:"jugo de limón recién exprimido"}, h:{en:"Add up to {cup:0.333} after tasting.", es:"Sube hasta {cup:0.333} después de probar."}},
-    {q:1, u:"cup", n:{en:"shrimp cooking broth, cold", es:"agua de cocción del camarón, fría"}, h:{en:"Use up to {cup:1.5} for a thinner cocktail.", es:"Usa hasta {cup:1.5} para un coctel más ligero."}},
-    {q:4, u:"tbsp", n:{en:"olive oil", es:"aceite de oliva"}},
-    {q:0.5, u:"cup", n:{en:"orange soda, flat (fizz stirred out)", es:"refresco de naranja, sin gas"}},
-    {q:3, u:"", n:{en:"canned chipotle chiles, seeds removed", es:"chiles chipotles de lata, sin semillas"}},
-    {q:0.5, u:"cup", n:{en:"finely chopped white onion", es:"cebolla blanca picada finamente"}},
-    {q:0.5, u:"cup", n:{en:"finely chopped cilantro", es:"cilantro picado finamente"}},
-    {q:0.25, u:"tsp", n:{en:"Maggi seasoning sauce", es:"jugo Maggi"}},
-    {q:1, u:"tsp", n:{en:"Worcestershire sauce", es:"salsa inglesa"}},
-    {q:2, u:"", n:{en:"ripe avocados, or to taste", es:"aguacates maduros, o al gusto"}},
-    {q:2, u:"", n:{en:"serrano chiles, finely chopped, to taste", es:"chiles serranos picados, al gusto"}},
-    {q:0, u:"", n:{en:"saltine crackers, to serve", es:"galletas saladas, para servir"}},
-    {q:0, u:"", n:{en:"ice, for the ice bath", es:"hielo, para el baño de agua helada"}}
+  groups: [
+    {t: t("Cooking the shrimp", "Para cocer el camarón"), items: [
+      {k:"ice", q:0, u:"", n:t("ice, for the ice water", "hielo, para el agua helada")},
+      {k:"shrimp", q:1.5, u:"lb", n:t("raw shrimp, peeled and deveined", "camarón crudo, pelado y desvenado")},
+      {k:"onion1", q:0.25, u:"", n:t("white onion, in one piece", "de cebolla blanca, en un trozo")},
+      {k:"garlic", one:t("garlic clove", "diente de ajo"), w:1, q:2, u:"", n:t("garlic cloves", "dientes de ajo")},
+      {k:"bay", one:t("bay leaf", "hoja de laurel"), w:1, q:2, u:"", n:t("bay leaves", "hojas de laurel")},
+      {k:"peppercorn", one:t("black peppercorn", "pimienta negra entera"), q:8, u:"", w:1, n:t("black peppercorns", "pimientas negras enteras")},
+      {k:"salt", q:1.25, u:"tsp", n:t("salt", "sal")}
+    ]},
+    {t: t("Sauce", "Salsa"), items: [
+      {k:"ketchup", q:1.5, u:"cup", n:t("ketchup", "salsa cátsup (ketchup)")},
+      {k:"lime", q:0.25, u:"cup", n:t("fresh lime juice", "jugo de limón recién exprimido"), h:t("Add up to {cup:0.333} after tasting.", "Sube hasta {cup:0.333} después de probar.")},
+      {k:"oil", q:4, u:"tbsp", n:t("olive oil", "aceite de oliva")},
+      {k:"soda", q:0.5, u:"cup", n:t("orange soda", "refresco de naranja")},
+      {k:"chipotle", one:t("canned chipotle chile", "chile chipotle de lata"), w:1, q:3, u:"", n:t("canned chipotle chiles", "chiles chipotles de lata")},
+      {k:"onion2", q:0.5, u:"cup", n:t("chopped white onion", "cebolla blanca picada")},
+      {k:"cilantro", q:0.5, u:"cup", n:t("chopped cilantro", "cilantro picado")},
+      {k:"maggi", q:0.25, u:"tsp", n:t("Maggi seasoning sauce", "jugo Maggi")},
+      {k:"worc", q:1, u:"tsp", n:t("Worcestershire sauce", "salsa inglesa")}
+    ]},
+    {t: t("Serving", "Para servir"), items: [
+      {k:"avocado", one:t("ripe avocado, or to taste", "aguacate maduro, o al gusto"), q:2, u:"", n:t("ripe avocados, or to taste", "aguacates maduros, o al gusto")},
+      {k:"serrano", one:t("serrano chile, to taste", "chile serrano, al gusto"), q:2, u:"", n:t("serrano chiles, to taste", "chiles serranos, al gusto")},
+      {k:"crackers", q:0, u:"", n:t("saltine crackers", "galletas saladas")}
+    ]}
   ],
-  steps: [
-    {t:{en:"Flavor the water", es:"Aromatiza el agua"}, x:{en:"Bring {cup:6} water to a boil. Add the onion piece, garlic, bay leaves, peppercorns and {tsp:1.25} salt. Simmer for 10 minutes.", es:"Pon a hervir {cup:6} de agua. Agrega el trozo de cebolla, el ajo, el laurel, las pimientas y {tsp:1.25} de sal. Deja hervir suave 10 minutos."}, temp:{en:"Boil {F:212}", es:"Hervor {F:212}"}, min:10},
-    {t:{en:"Poach the shrimp", es:"Cuece el camarón"}, x:{en:"Set the heat to medium-high and add the shrimp. Cook 2 to 3 minutes, only until pink and opaque all the way through. Check one at 2 minutes 30 seconds.", es:"Ajusta a fuego medio-alto y agrega el camarón. Cuece de 2 a 3 minutos, solo hasta que esté rosado y opaco por dentro. Prueba uno a los 2 minutos y medio."}, temp:{en:"Medium-high · shrimp {F:145} inside", es:"Medio-alto · camarón {F:145} al centro"}, min:2.5, chef:{en:"Do not walk away. Thirty seconds extra makes them rubbery.", es:"No te alejes. Treinta segundos de más los dejan chiclosos."}},
-    {t:{en:"Save the broth and chill", es:"Guarda el caldo y enfría"}, x:{en:"First ladle out {cup:1.5} of the cooking broth into a bowl and refrigerate it. Drain the shrimp, discard the onion, garlic, bay leaves and peppercorns, and plunge the shrimp into ice water for 5 minutes. Drain well and refrigerate.", es:"Primero aparta {cup:1.5} del caldo en un recipiente y refrigéralo. Escurre el camarón, retira cebolla, ajo, laurel y pimientas, y pásalo a agua con hielo 5 minutos. Escurre muy bien y refrigera."}, min:5, temp:{en:"Refrigerator {F:40} or colder", es:"Refrigerador {F:40} o menos"}, chef:{en:"Save the broth before you drain. It carries the shrimp flavor.", es:"Aparta el caldo antes de escurrir. Ahí está el sabor del camarón."}},
-    {t:{en:"Blend the chipotle", es:"Licúa el chipotle"}, x:{en:"Blend {cup:0.5} flat orange soda with the 3 seeded chipotles (scale to your servings) until completely smooth.", es:"Licúa {cup:0.5} de refresco de naranja sin gas con los 3 chipotles sin semilla (ajusta según las porciones) hasta que quede bien molido."}},
-    {t:{en:"Build the sauce", es:"Prepara la salsa"}, x:{en:"In a large glass bowl, stir together {cup:1.5} ketchup, the chipotle blend, {cup:1} cold shrimp broth, {cup:0.25} lime juice, {tsp:1} Worcestershire and {tsp:0.25} Maggi.", es:"En un refractario grande mezcla {cup:1.5} de cátsup, el chipotle licuado, {cup:1} de caldo frío, {cup:0.25} de jugo de limón, {tsp:1} de salsa inglesa y {tsp:0.25} de Maggi."}, chef:{en:"Taste now. Add more lime or broth a splash at a time.", es:"Prueba ahora. Agrega más limón o caldo poco a poco."}},
-    {t:{en:"Combine", es:"Integra"}, x:{en:"Stir in {cup:0.5} chopped onion, {cup:0.5} cilantro, the cold shrimp and {tbsp:4} olive oil. Add serrano if you want it spicier.", es:"Incorpora {cup:0.5} de cebolla picada, {cup:0.5} de cilantro, el camarón frío y {tbsp:4} de aceite de oliva. Agrega serrano si lo quieres más bravo."}},
-    {t:{en:"Chill", es:"Enfría"}, x:{en:"Cover and refrigerate 30 minutes so the flavors come together.", es:"Tapa y refrigera 30 minutos para que los sabores se integren."}, min:30, temp:{en:"Refrigerator {F:40} or colder", es:"Refrigerador {F:40} o menos"}},
-    {t:{en:"Serve with avocado", es:"Sirve con aguacate"}, x:{en:"Dice the avocado and fold it in at the very end. Spoon into chilled glasses, top with more avocado and serrano, and serve with saltine crackers.", es:"Corta el aguacate en cubos y agrégalo hasta el final. Sirve en copas frías, corona con más aguacate y serrano, y acompaña con galletas saladas."}, chef:{en:"Avocado goes in last so it does not fall apart.", es:"El aguacate va al último para que no se deshaga."}}
+  sections: [
+    {t: t("Prep", "Preparación"), steps: [
+      {t:t("Chop and measure", "Pica y mide"), x:t("Chop the onion and cilantro finely. Remove the seeds from the chipotles. Stir the soda until the bubbles are gone.", "Pica finamente la cebolla y el cilantro. Quita las semillas a los chipotles. Revuelve el refresco hasta quitarle el gas."), use:["onion2","cilantro","chipotle","soda"]}
+    ]},
+    {t: t("Shrimp", "Camarón"), steps: [
+      {t:t("Flavor the water", "Aromatiza el agua"), x:t("Bring {cup:6} of water to a boil. Add everything below and simmer 10 minutes.", "Pon a hervir {cup:6} de agua. Agrega lo de abajo y deja hervir suave 10 minutos."), use:["onion1","garlic","bay","peppercorn","salt"], min:10, temp:t("Boil {F:212}", "Hervor {F:212}")},
+      {t:t("Cook the shrimp", "Cuece el camarón"), x:t("Turn the heat to medium-high and add the shrimp. Cook 2 to 3 minutes, only until pink and opaque. Taste one at 2 1/2 minutes.", "Ajusta a fuego medio alto y agrega el camarón. Cuece de 2 a 3 minutos, solo hasta que esté rosado y opaco. Prueba uno a los 2 minutos y medio."), use:["shrimp"], min:2.5, temp:t("{F:145} inside", "{F:145} al centro"), chef:t("Do not walk away. Thirty extra seconds makes them rubbery.", "No te alejes. Treinta segundos de más los dejan chiclosos.")},
+      {t:t("Save the broth", "Guarda el caldo"), x:t("As soon as the shrimp are ready, ladle {cup:1.5} of broth into a heatproof jar and set it aside. Go straight to the next step.", "En cuanto esté el camarón, pasa {cup:1.5} de caldo a un frasco resistente al calor y apártalo. Sigue de inmediato con el siguiente paso.")},
+      {t:t("Chill the shrimp", "Enfría el camarón"), x:t("Drain the shrimp right away and discard the onion, garlic, bay leaves and peppercorns. Put the shrimp in ice water for 5 minutes, drain well and refrigerate.", "Escurre el camarón de inmediato y desecha la cebolla, el ajo, el laurel y las pimientas. Pásalo a agua con hielo 5 minutos, escurre muy bien y refrigera."), use:["ice"], min:5, temp:t("Fridge {F:40} or colder", "Refrigerador {F:40} o menos")},
+      {t:t("Cool the broth", "Enfría el caldo"), x:t("Set the jar in a bowl of cold water until the broth is cold. Change the water if it gets warm.", "Pon el frasco en un recipiente con agua fría hasta que el caldo esté frío. Cambia el agua si se calienta."), chef:t("Do not add the broth hot. Cool it in the jar in cold water.", "No agregues el caldo caliente. Enfríalo en el frasco en agua fría.")}
+    ]},
+    {t: t("Sauce", "Salsa"), steps: [
+      {t:t("Blend the chipotle", "Licúa el chipotle"), x:t("Blend the soda and chipotles until completely smooth.", "Licúa el refresco con los chipotles hasta que quede bien molido."), use:["soda","chipotle"]},
+      {t:t("Mix the sauce", "Mezcla la salsa"), x:t("In a large glass bowl, stir the chipotle blend with everything below.", "En un recipiente de vidrio grande, mezcla el chipotle licuado con lo de abajo."), use:["ketchup",{q:1,u:"cup",n:t("cold shrimp broth","caldo de camarón frío")},"lime","worc","maggi"], chef:t("Taste. Add more lime, or up to {cup:1.5} of broth in total, a splash at a time.", "Prueba. Agrega más limón, o hasta {cup:1.5} de caldo en total, poco a poco.")},
+      {t:t("Add the shrimp", "Agrega el camarón"), x:t("Stir in the onion, cilantro, olive oil and cold shrimp.", "Incorpora la cebolla, el cilantro, el aceite de oliva y el camarón frío."), use:["onion2","cilantro","oil"]},
+      {t:t("Chill", "Refrigera"), x:t("Cover and refrigerate 30 minutes.", "Tapa y refrigera 30 minutos."), min:30, temp:t("Fridge {F:40} or colder", "Refrigerador {F:40} o menos")}
+    ]},
+    {t: t("Serve", "Servir"), steps: [
+      {t:t("Add avocado and serve", "Agrega el aguacate y sirve"), x:t("Dice the avocado and chop the serrano. Fold in the avocado at the very end. Spoon into cold glasses, top with more avocado and serrano, and serve with saltines.", "Corta el aguacate en cubos y pica el serrano. Agrega el aguacate hasta el final. Sirve en copas frías, corona con más aguacate y serrano, y acompaña con galletas."), use:["avocado","serrano","crackers"], chef:t("Avocado goes in last so it does not fall apart.", "El aguacate va al último para que no se deshaga.")}
+    ]}
   ],
-  notes: [
-    {en:"Stir the soda or leave it open until the bubbles are gone before blending.", es:"Revuelve el refresco o déjalo destapado hasta que pierda el gas antes de licuar."},
-    {en:"Keep it cold. Eat within 2 days and add avocado only to what you are serving.", es:"Mantenlo frío. Consúmelo en 2 días y agrega aguacate solo a lo que vayas a servir."},
-    {en:"The servings, water amount, avocado and serrano counts and the 30 minute chill are my estimates.", es:"Las porciones, el agua, la cantidad de aguacate y serrano y los 30 minutos de reposo son estimados míos."}
-  ]
-});
+  notes: [t("Keep it cold. Eat within 2 days and add avocado only to what you serve.", "Mantenlo frío. Consúmelo en 2 días y agrega aguacate solo a lo que vayas a servir.")]
+});})(function(en,es){return {en:en,es:es};});

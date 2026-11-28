@@ -1,43 +1,54 @@
-(window.RECIPES = window.RECIPES || []).push({
+(function(t){(window.RECIPES = window.RECIPES || []).push({
   id: "filete-a-la-pimienta", img: "assets/pepper-steak.jpg",
-  title: {en: "Filete a la Pimienta (Pepper Steak)", es: "Filete a la Pimienta"},
-  tagline: {en: "Seared beef tenderloin in a brandy, cream and cracked pepper sauce.", es: "Lomo fino sellado en salsa de brandy, crema y pimienta triturada."},
-  category: {en: "Main / Special occasion classic", es: "Plato fuerte / Clásico para ocasiones especiales"},
+  title: t("Filete a la Pimienta (Pepper Steak)", "Filete a la Pimienta"),
+  tagline: t("Seared beef tenderloin in a brandy, cream and cracked pepper sauce.", "Lomo fino sellado en salsa de brandy, crema y pimienta triturada."),
+  category: t("Main / Special occasion classic", "Plato fuerte / Clásico para ocasiones especiales"),
+  family: t("A favorite of La Darling, George and Santi. They always ask me for it on their birthdays.", "El favorito de La Darling, George y Santi. Siempre me lo piden en sus cumpleaños."),
   prep: 15, cook: 30, rest: 10, complexity: 3, servings: 4,
   video: "https://www.youtube.com/watch?v=CNCMMD6Ws28",
-  videoBy: {en: "the YouTube video", es: "el video de YouTube"},
+  videoBy: t("the YouTube video", "el video de YouTube"),
   source: "https://www.youtube.com/watch?v=CNCMMD6Ws28",
-  ingredients: [
-    {q:1.5, u:"lb", n:{en:"beef tenderloin, one thick piece", es:"lomo fino de res, una pieza gruesa"}, h:{en:"The video gives no weight. {lb:1.5} is my estimate for 4 people.", es:"El video no da el peso. {lb:1.5} es mi estimado para 4 personas."}},
-    {q:1, u:"", n:{en:"small bag whole black peppercorns", es:"bolsa pequeña de pimienta negra en grano"}, h:{en:"About half goes on the meat. The rest goes in the sauce.", es:"Cerca de la mitad va en la carne. El resto va en la salsa."}},
-    {q:3, u:"tbsp", n:{en:"sunflower or other neutral oil", es:"aceite de girasol o aceite neutro"}, h:{en:"For searing. Olive oil would burn.", es:"Para sellar. El aceite de oliva se quemaría."}},
-    {q:1, u:"tbsp", n:{en:"olive oil", es:"aceite de oliva"}, h:{en:"Raises the butter's smoke point in the sauce pan.", es:"Sube el punto de humo de la mantequilla en la salsa."}},
-    {q:2, u:"tbsp", n:{en:"unsalted butter, straight from the freezer", es:"mantequilla de vaca sin sal, directo del congelador"}, h:{en:"Cold butter does not burn as fast.", es:"La mantequilla fría se quema más lento."}},
-    {q:0.5, u:"cup", n:{en:"brandy or cognac", es:"brandy o coñac"}},
-    {q:0.5, u:"cup", n:{en:"heavy cream", es:"crema de leche, nata o doble crema"}},
-    {q:3, u:"tbsp", n:{en:"beef gravy or reduced beef stock", es:"gravy de carne o reducción de caldo de carne"}, h:{en:"Store bought is fine.", es:"De tienda funciona bien."}},
-    {q:1, u:"tbsp", n:{en:"Dijon mustard", es:"mostaza Dijon"}},
-    {q:1, u:"tbsp", n:{en:"Worcestershire sauce", es:"salsa inglesa"}},
-    {q:0, u:"", n:{en:"hot sauce (Tabasco), to taste", es:"salsa de ají o Tabasco, al gusto"}, h:{en:"Start with a few drops.", es:"Empieza con unas gotas."}},
-    {q:0, u:"", n:{en:"coarse kosher or sea salt, to taste", es:"sal marina o de parrilla, al gusto"}},
-    {q:1, u:"", n:{en:"loaf French bread, for serving", es:"pan francés, para acompañar"}, h:{en:"Mashed potatoes or rice also work.", es:"El puré de papas o el arroz también sirven."}}
+  groups: [
+    {t: t("Steak", "Carne"), items: [
+      {k:"beef", q:1.5, u:"lb", n:t("beef tenderloin, one thick piece", "lomo fino de res, una pieza gruesa")},
+      {k:"crust", q:5, u:"tbsp", n:t("whole black peppercorns, for the crust", "pimienta negra en grano, para la costra")},
+      {k:"salt", q:0, u:"", n:t("coarse kosher or sea salt, to taste", "sal gruesa, al gusto")},
+      {k:"oil", q:3, u:"tbsp", n:t("sunflower or other neutral oil", "aceite de girasol o aceite neutro")}
+    ]},
+    {t: t("Pan sauce", "Salsa"), items: [
+      {k:"saucepep", q:1, u:"tbsp", n:t("whole black peppercorns, for the sauce", "pimienta negra en grano, para la salsa")},
+      {k:"olive", q:1, u:"tbsp", n:t("olive oil", "aceite de oliva")},
+      {k:"butter", q:2, u:"tbsp", n:t("unsalted butter, straight from the freezer", "mantequilla sin sal, directo del congelador")},
+      {k:"brandy", q:0.5, u:"cup", n:t("brandy or cognac", "brandy o coñac")},
+      {k:"gravy", q:3, u:"tbsp", n:t("beef gravy or reduced beef stock", "gravy o reducción de caldo de res"), h:t("Store bought works.", "De tienda funciona bien.")},
+      {k:"dijon", q:1, u:"tbsp", n:t("Dijon mustard", "mostaza Dijon")},
+      {k:"worc", q:1, u:"tbsp", n:t("Worcestershire sauce", "salsa inglesa")},
+      {k:"hot", q:0, u:"", n:t("hot sauce (Tabasco), to taste", "salsa Tabasco, al gusto"), h:t("Start with a few drops.", "Empieza con unas gotas.")},
+      {k:"cream", q:0.5, u:"cup", n:t("heavy cream", "crema para batir")}
+    ]},
+    {t: t("Serving", "Para servir"), items: [
+      {k:"bread", q:1, u:"", n:t("loaf French bread", "pan francés"), h:t("Mashed potatoes or rice also work.", "El puré de papas o el arroz también sirven.")}
+    ]}
   ],
-  steps: [
-    {t:{en:"Crack the peppercorns", es:"Tritura la pimienta"}, x:{en:"Put the peppercorns in a heavy plastic bag. Crush them with the bottom of a heavy skillet. Keep them coarse. Powder will not give you the crunch and bite this dish needs.", es:"Pon los granos de pimienta en una bolsa plástica gruesa. Tritúralos con el fondo de un sartén pesado. Déjalos gruesos. Si quedan en polvo, el plato pierde el crujido y el carácter que necesita."}},
-    {t:{en:"Season the tenderloin", es:"Sazona el lomo"}, x:{en:"Spread the cracked pepper on a plate. Salt the meat with coarse salt, then press all sides into the pepper until fully coated. Save the leftover pepper for the sauce.", es:"Extiende la pimienta triturada en un plato. Sala la carne con sal gruesa y presiona todas sus caras contra la pimienta hasta cubrirla por completo. Guarda la pimienta sobrante para la salsa."}},
-    {t:{en:"Sear on every side", es:"Sella por todos los lados"}, x:{en:"Heat the thickest skillet you own over medium high heat. Add the {tbsp:3} neutral oil. Sear the tenderloin on all sides until deeply browned and caramelized. If the meat soaks up the oil, add a splash more.", es:"Calienta el sartén más grueso que tengas a fuego medio alto. Agrega las {tbsp:3} de aceite neutro. Sella el lomo por todos los lados hasta que esté bien dorado y caramelizado. Si la carne absorbe el aceite, agrega un chorrito más."}, temp:{en:"Medium high heat", es:"Fuego medio alto"}, chef:{en:"About 2 to 3 minutes per side is my estimate. The video goes by color, not a clock.", es:"De 2 a 3 minutos por lado es mi estimado. El video se guía por el color, no por el reloj."}},
-    {t:{en:"Finish in the oven if needed", es:"Termina en el horno si hace falta"}, x:{en:"The cook stops after searing for medium. For a thick cut that needs more, move it to a baking tray and roast about 10 minutes at {F:350}.", es:"El cocinero se detiene tras sellar para término medio. Si el corte es grueso y necesita más, pásalo a una bandeja y hornea unos 10 minutos a {F:350}."}, min:10, temp:{en:"{F:350} (optional)", es:"{F:350} (opcional)"}, chef:{en:"Pull at {F:130} to {F:135} internal for medium. It climbs a few degrees while resting.", es:"Retira entre {F:130} y {F:135} de temperatura interna para término medio. Sube unos grados mientras reposa."}},
-    {t:{en:"Rest the meat", es:"Reposa la carne"}, x:{en:"Move the meat to a plate. The juices settle toward the center. Discard the burnt pepper left in the pan and wipe it out, so the sauce is not bitter.", es:"Pasa la carne a un plato. Los jugos se asientan hacia el centro. Desecha la pimienta quemada que quedó en el sartén y límpialo, para que la salsa no amargue."}, min:5},
-    {t:{en:"Brown the butter and pepper", es:"Dora la mantequilla con la pimienta"}, x:{en:"Heat the clean pan with {tbsp:1} olive oil. Add the cold butter and the reserved pepper. Put the rested meat back in and turn it so it soaks up the butter on every side. Keep the burner on the lowest setting. This is the key to the sauce.", es:"Calienta el sartén limpio con {tbsp:1} de aceite de oliva. Agrega la mantequilla fría y la pimienta reservada. Regresa la carne reposada y dale vueltas para que absorba la mantequilla por todos lados. Mantén la hornilla en el mínimo. Esta es la clave de la salsa."}, temp:{en:"Lowest heat", es:"Fuego mínimo"}},
-    {t:{en:"Deglaze with brandy", es:"Desglasa con brandy"}, x:{en:"Take the meat out again. Pour in {cup:0.5} brandy and let the alcohol cook off while you scrape up the browned bits. Stir with a spoon and fork until thick.", es:"Saca la carne otra vez. Vierte {cup:0.5} de brandy y deja que el alcohol se evapore mientras raspas los trocitos dorados. Revuelve con una cuchara y un tenedor hasta que espese."}, chef:{en:"Take the pan off the burner before pouring in brandy. Flaming is optional and the cook skipped it.", es:"Retira el sartén de la hornilla antes de verter el brandy. Flamear es opcional y el cocinero lo omitió."}},
-    {t:{en:"Build the sauce", es:"Arma la salsa"}, x:{en:"Stir in the beef gravy, {tbsp:1} Dijon, {tbsp:1} Worcestershire, and hot sauce to taste. Pour in the cream and whisk over low heat so the fat does not separate. Reduce until the sauce is darker and thick enough to coat a spoon.", es:"Incorpora el gravy de carne, {tbsp:1} de Dijon, {tbsp:1} de salsa inglesa y salsa picante al gusto. Vierte la crema y bate a fuego bajo para que la grasa no se separe. Reduce hasta que la salsa esté más oscura y espesa, lo suficiente para cubrir una cuchara."}, min:5, temp:{en:"Low heat", es:"Fuego bajo"}, chef:{en:"If it bubbles hard, lift the pan off the heat. Reduce too far and it turns greasy.", es:"Si burbujea fuerte, levanta el sartén del fuego. Si reduces de más, queda grasosa."}},
-    {t:{en:"Return the meat", es:"Regresa la carne"}, x:{en:"Put the tenderloin back in the sauce with all its resting juices. Optional: prick the meat with a fork all over so the sauce gets inside. This helps most on a thick cut.", es:"Regresa el lomo a la salsa con todos sus jugos del reposo. Opcional: pínchalo con un tenedor por todos lados para que la salsa penetre. Ayuda más en un corte grueso."}},
-    {t:{en:"Strain and serve", es:"Cuela y sirve"}, x:{en:"Slice the meat. Strain the sauce for a smooth finish and spoon it over the plate. Serve with French bread, mashed potatoes or rice.", es:"Corta la carne en rebanadas. Cuela la salsa para un acabado liso y sírvela sobre el plato. Acompaña con pan francés, puré de papas o arroz."}}
+  sections: [
+    {t: t("Prep", "Preparación"), steps: [
+      {t:t("Heat the oven", "Calienta el horno"), x:t("Heat the oven to {F:350}.", "Calienta el horno a {F:350}."), temp:t("Oven {F:350}", "Horno {F:350}")},
+      {t:t("Crack the pepper", "Tritura la pimienta"), x:t("Crush the crust pepper and the sauce pepper separately in a heavy bag with the bottom of a skillet. Keep it coarse. Put the sauce pepper in its own small bowl before any raw meat comes near.", "Tritura por separado la pimienta de la costra y la de la salsa en una bolsa gruesa, con el fondo de un sartén. Déjala gruesa. Guarda la de la salsa en un tazón aparte antes de acercar la carne cruda."), use:["crust","saucepep"]},
+      {t:t("Coat the steak", "Cubre el lomo"), x:t("Pat the meat dry and salt it. Spread the crust pepper on a plate and press every side into it until completely coated. Throw out any pepper left on the plate.", "Seca la carne y sálala. Extiende la pimienta de la costra en un plato y presiona todos los lados hasta cubrirla por completo. Tira la pimienta que quede en el plato."), use:["beef","salt","crust"]}
+    ]},
+    {t: t("Sear and roast", "Sellar y hornear"), steps: [
+      {t:t("Sear every side", "Sella todos los lados"), x:t("Heat the oil in your heaviest skillet over medium-high. Sear until deeply browned, 2 to 3 minutes per side.", "Calienta el aceite en tu sartén más grueso a fuego medio alto. Sella hasta dorar bien, de 2 a 3 minutos por lado."), use:["oil"], min:2, temp:t("Medium-high", "Fuego medio alto"), chef:t("If the meat soaks up the oil, add a splash more.", "Si la carne absorbe el aceite, agrega un chorrito más.")},
+      {t:t("Check the temperature", "Revisa la temperatura"), x:t("Check the center with a thermometer. Pull at {F:130} for medium rare or {F:140} for medium. If it is not there yet, roast at {F:350} about 10 minutes and check again.", "Revisa el centro con termómetro. Retira a {F:130} para término medio rojo o a {F:140} para término medio. Si falta, hornea a {F:350} unos 10 minutos y revisa otra vez."), min:10, temp:t("Oven {F:350}", "Horno {F:350}")},
+      {t:t("Rest the meat", "Reposa la carne"), x:t("Rest the meat on a plate for 10 minutes. Throw out the burnt pepper in the pan and wipe it clean.", "Deja la carne reposar en un plato 10 minutos. Desecha la pimienta quemada y limpia el sartén."), min:10}
+    ]},
+    {t: t("Sauce", "Salsa"), steps: [
+      {t:t("Warm the butter and pepper", "Calienta mantequilla y pimienta"), x:t("Put the olive oil, cold butter and sauce pepper in the clean pan on the lowest heat. Turn the rested meat in it on all sides, then take the meat out.", "Pon el aceite de oliva, la mantequilla fría y la pimienta de la salsa en el sartén limpio, a fuego mínimo. Pasa la carne reposada por todos lados y sácala."), use:["olive","butter","saucepep"], temp:t("Lowest heat", "Fuego mínimo")},
+      {t:t("Add the brandy", "Agrega el brandy"), x:t("Take the pan off the burner and pour in the brandy. Return it to the heat and scrape up the browned bits until the brandy reduces by half.", "Retira el sartén de la hornilla y vierte el brandy. Regrésalo al fuego y raspa lo dorado hasta que el brandy se reduzca a la mitad."), use:["brandy"], chef:t("Brandy can catch fire. Pour it away from the flame.", "El brandy puede prenderse. Viértelo lejos de la llama.")},
+      {t:t("Finish the sauce", "Termina la salsa"), x:t("Stir in the gravy, mustard, Worcestershire and hot sauce. Add the cream and whisk on low until dark and thick enough to coat a spoon.", "Incorpora el gravy, la mostaza, la salsa inglesa y el Tabasco. Agrega la crema y bate a fuego bajo hasta que oscurezca y cubra una cuchara."), use:["gravy","dijon","worc","hot","cream"], min:5, temp:t("Low heat", "Fuego bajo"), chef:t("If it bubbles hard, lift the pan off the heat.", "Si burbujea fuerte, levanta el sartén del fuego.")}
+    ]},
+    {t: t("Serve", "Servir"), steps: [
+      {t:t("Slice and serve", "Rebana y sirve"), x:t("Put the meat and its juices back in the sauce, off the heat, to coat it. Slice the meat, strain the sauce if you want it smooth, spoon it over and serve with the bread.", "Regresa la carne y sus jugos a la salsa, fuera del fuego, para bañarla. Rebana, cuela la salsa si la quieres lisa, báñala y sirve con el pan."), use:["bread"]}
+    ]}
   ],
-  notes: [
-    {en:"The video says to use a small bag of peppercorns, about half of it for this recipe. If you want a milder sauce, use less.", es:"El video indica usar una bolsa pequeña de pimienta, cerca de la mitad para esta receta. Si quieres una salsa más suave, usa menos."},
-    {en:"Brandy and the stove flame can catch fire. Pull the pan off the burner before adding it.", es:"El brandy y la llama de la estufa pueden provocar fuego. Retira el sartén de la hornilla antes de agregarlo."},
-    {en:"The ingredient list comes from the video description. Weights, serving count, timing for the sear and the doneness temperature are my estimates.", es:"La lista de ingredientes viene de la descripción del video. Los pesos, las porciones, el tiempo de sellado y la temperatura de cocción son estimados míos."},
-    {en:"The video gives the oven at 180°C. That is 350°F.", es:"El video da el horno a 180°C. Eso equivale a 350°F."}
-  ]
-});
+  notes: [t("For a milder sauce, use less pepper in the sauce.", "Para una salsa más suave, usa menos pimienta en la salsa.")]
+});})(function(en,es){return {en:en,es:es};});
