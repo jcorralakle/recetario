@@ -40,7 +40,7 @@
     ]},
     {t: t("Wrap", "Envolver"), steps: [
       {t:t("Wrap tight", "Envuelve apretado"), x:t("Wrap it tight in a double sheet of butcher paper and return it to the smoker.", "Envuélvelo apretado en doble hoja de papel de carnicero y regrésalo al ahumador."), use:["paper"]},
-      {t:t("Cook until tender", "Cocina hasta que esté suave"), x:t("Cook at {F:300} another 2 to 3 hours, until it reads {F:200} to {F:205} and the probe slides in like soft butter.", "Cocina a {F:300} otras 2 a 3 horas, hasta que marque de {F:200} a {F:205} y la sonda entre como en mantequilla suave."), min:120, temp:t("{F:200} to {F:205} inside", "{F:200} a {F:205} por dentro"), chef:t("Go by feel, not the clock. The flat finishes before the point.", "Guíate por el tacto, no por el reloj. El plano termina antes que la punta.")}
+      {t:t("Cook until tender", "Cocina hasta que esté suave"), x:t("Cook at {F:300} another 2 to 3 hours, until it reads {F:200-205} and the probe slides in like soft butter.", "Cocina a {F:300} otras 2 a 3 horas, hasta que marque de {F:200-205} y la sonda entre como en mantequilla suave."), min:120, temp:t("{F:200-205} inside", "{F:200-205} por dentro"), chef:t("Go by feel, not the clock. The flat finishes before the point.", "Guíate por el tacto, no por el reloj. El plano termina antes que la punta.")}
     ]},
     {t: t("Rest and serve", "Reposar y servir"), steps: [
       {t:t("Rest 2 hours", "Reposa 2 horas"), x:t("Keep it wrapped and rest it 2 hours in the dry cooler, packed with towels.", "Déjalo envuelto y reposa 2 horas en la hielera seca, rodeado de toallas."), use:["cooler"], min:120, chef:t("Keep it above {F:140} while it rests. Do not skip this step.", "Mantenlo arriba de {F:140} mientras reposa. No te saltes este paso.")},
